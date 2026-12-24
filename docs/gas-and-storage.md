@@ -16,6 +16,13 @@
 - a contract recipient needs a cheap `receive`, otherwise its own claim fails
   and the state rolls back
 
+## claim walkthrough
+
+1. `owed(holder)` reads the index delta and adds the settled credit.
+2. `claim()` settles the caller, zeroes credit, and pins `settledPerShare`.
+3. `reserved` drops by the paid amount; dust stays behind.
+4. A revert from the recipient rolls the whole call back, so state stays clean.
+
 ## rounding
 
 - `(amount * 1e18) / totalShares` floors, so a few wei stay in `reserved`
